@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Screen Excellence — Screen Configurator</title>
+<style>
+:root{
+  --ink:#F2F1EE;
+  --ink-dim:#C9C6C0;
+  --paper:#111213;
+  --paper-2:#17181A;
+  --card:#1C1D1F;
+  --card-2:#222325;
+  --muted:#8B8983;
+  --muted-2:#6B6963;
+  --line:#333335;
+  --line-2:#404042;
+  --accent:#C9A24B;
+  --accent-ink:#0F0F10;
+  --accent-wash:#2A2416;
+  --warn:#D98C4A;
+  --warn-wash:#2A2016;
+  --cavd-blue:#4C93D6;
+  --radius:2px;
+  --font:"Inter","Inter var",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
+  font-size:16px;line-height:1.55;font-weight:400;letter-spacing:-0.005em;
+  -webkit-font-smoothing:antialiased;padding-bottom:60px;
+}
+button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:300;letter-spacing:-0.02em;line-height:1.15}
+p{margin:0}
+a{color:var(--accent)}
+
+.eyebrow{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.note{font-size:13.5px;line-height:1.6;color:var(--muted)}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header.masthead{border-bottom:1px solid var(--line);padding:22px 0;background:var(--paper-2)}
+.masthead-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brandmark{display:flex;align-items:center;gap:14px}
+.se-logo svg{display:block;height:44px;width:auto}
+.brandmark .tool{font-size:13px;color:var(--muted)}
+.distby{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.distby-label{font-size:11px;color:var(--muted-2);letter-spacing:.04em}
+.cavd-logo svg{display:block;height:20px;width:auto}
+
+.hero{padding:40px 0 8px}
+.hero h1{font-size:clamp(28px,2.4vw + 16px,42px);max-width:640px}
+.hero .sub{margin-top:14px;max-width:620px;color:var(--ink-dim);font-size:15px;line-height:1.65}
+.tag-notquote{display:inline-block;margin-top:16px;font-size:12px;letter-spacing:.04em;color:var(--warn);border:1px solid var(--warn);background:var(--warn-wash);padding:5px 10px;border-radius:2px}
+
+/* ---------- guide (collapsible) ---------- */
+.guide{margin-top:28px}
+.guide-toggle{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);width:100%;text-align:left;justify-content:space-between}
+.guide-toggle:hover{border-color:var(--line-2)}
+.guide-toggle .t{font-size:14px;font-weight:500}
+.guide-toggle .chev{transition:transform .2s}
+.guide-toggle.open .chev{transform:rotate(180deg)}
+.guide-body{display:none;border:1px solid var(--line);border-top:none;padding:20px;background:var(--paper-2);border-radius:0 0 var(--radius) var(--radius)}
+.guide-body.open{display:block}
+.guide-body h3{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:22px 0 10px}
+.guide-body h3:first-child{margin-top:0}
+table.gtab{width:100%;border-collapse:collapse;font-size:13px}
+table.gtab th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border-bottom:1px solid var(--line-2)}
+table.gtab td{padding:8px 10px;border-bottom:1px solid var(--line);color:var(--ink-dim);vertical-align:top}
+table.gtab tr:last-child td{border-bottom:none}
+.tag-pilot{display:inline-block;font-size:10px;letter-spacing:.05em;color:var(--accent-ink);background:var(--accent);padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:middle}
+.tag-soon{display:inline-block;font-size:10px;letter-spacing:.05em;color:var(--muted);border:1px solid var(--line-2);padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:middle}
+.scrollx{overflow-x:auto}
+
+/* ---------- steps ---------- */
+.steps{margin-top:36px}
+.step{margin-bottom:28px}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.step-num{width:26px;height:26px;border-radius:50%;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+.step.done .step-num{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.step-title{font-size:15px;font-weight:500}
+.step-sub{font-size:13px;color:var(--muted);margin-left:38px;margin-top:-8px;margin-bottom:14px}
+.step-body{margin-left:38px}
+.step[data-locked="1"] .step-body{opacity:.35;pointer-events:none}
+
+/* type choice */
+.typegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.typegrid{grid-template-columns:1fr}}
+.typecard{border:1px solid var(--line);background:var(--card);padding:16px;border-radius:var(--radius);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.typecard:hover{border-color:var(--accent)}
+.typecard.sel{border-color:var(--accent);background:var(--card-2)}
+.typecard .tt{font-size:14px;font-weight:500;margin-bottom:6px}
+.typecard .td{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* platform cards */
+.platgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:720px){.platgrid{grid-template-columns:1fr}}
+.platcard{border:1px solid var(--line);background:var(--card);padding:16px;border-radius:var(--radius);text-align:left;cursor:pointer}
+.platcard:hover{border-color:var(--accent)}
+.platcard.sel{border-color:var(--accent);background:var(--card-2)}
+.platcard.disabled{cursor:default;opacity:.5}
+.platcard .pt{font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px}
+.platcard .pd{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.platcard .pl{font-size:11.5px;color:var(--muted-2);margin-top:8px}
+
+/* form */
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.field .help{font-size:12px;color:var(--muted-2);margin-top:6px;line-height:1.5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+@media (max-width:640px){.row2,.row3{grid-template-columns:1fr}}
+input[type=text],input[type=number],select{
+  width:100%;background:var(--paper);border:1px solid var(--line-2);color:var(--ink);
+  padding:10px 12px;border-radius:var(--radius);font-size:14px;
+}
+input[type=text]:focus,input[type=number]:focus,select:focus{outline:none;border-color:var(--accent)}
+.unittoggle{display:flex;border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden;margin-top:8px;width:fit-content}
+.unittoggle button{padding:5px 12px;font-size:12px;color:var(--muted)}
+.unittoggle button.sel{background:var(--accent);color:var(--accent-ink)}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line-2);padding:8px 14px;border-radius:20px;font-size:13px;color:var(--ink-dim);cursor:pointer}
+.pill:hover{border-color:var(--accent)}
+.pill.sel{border-color:var(--accent);background:var(--accent-wash);color:var(--accent)}
+.surfcard{border:1px solid var(--line-2);border-radius:var(--radius);padding:12px 14px;cursor:pointer;margin-bottom:8px}
+.surfcard:hover{border-color:var(--accent)}
+.surfcard.sel{border-color:var(--accent);background:var(--card-2)}
+.surfcard .sn{font-size:13.5px;font-weight:500;display:flex;justify-content:space-between}
+.surfcard .si{font-size:12px;color:var(--muted);margin-top:4px;display:flex;gap:14px;flex-wrap:wrap}
+.surfcard .si span b{color:var(--ink-dim);font-weight:500}
+.togglebtn{border:1px solid var(--line-2);padding:8px 12px;border-radius:var(--radius);font-size:13px;color:var(--muted)}
+.togglebtn.on{border-color:var(--accent);color:var(--accent)}
+.diagbox{border:1px dashed var(--line-2);padding:14px;border-radius:var(--radius);margin-top:10px;display:none}
+.diagbox.open{display:block}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:var(--radius);font-size:13.5px;font-weight:500;letter-spacing:.01em;cursor:pointer;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{opacity:.9}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+
+/* results */
+.results{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:26px;margin-top:8px}
+.results h2{font-size:19px;margin-bottom:4px}
+.results .rsub{font-size:13px;color:var(--muted);margin-bottom:20px}
+.dimtab{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:6px}
+.dimtab td{padding:7px 0;border-bottom:1px solid var(--line)}
+.dimtab td:first-child{color:var(--muted);width:44%}
+.dimtab td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.dimtab tr:last-child td{border-bottom:none}
+.reslayout{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:8px}
+@media (max-width:760px){.reslayout{grid-template-columns:1fr}}
+.drawwrap{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;align-items:center;justify-content:center}
+.drawwrap svg{max-width:100%;height:auto}
+.oversize{border:1px solid var(--warn);background:var(--warn-wash);color:var(--warn);padding:12px 14px;border-radius:var(--radius);font-size:13px;margin:16px 0;line-height:1.6}
+.addr{color:var(--accent);letter-spacing:.01em;white-space:nowrap;user-select:all}
+.signoffgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+@media (max-width:640px){.signoffgrid{grid-template-columns:1fr}}
+.copyarea{position:absolute;left:-9999px;top:-9999px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:4px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.printhide{}
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  .printhide{display:none !important}
+  .results{border:none;padding:0}
+  .wrap{max-width:100%;padding:0 18px}
+  .drawwrap{border:none}
+  a{color:#000}
+}
+
+footer.foot{border-top:1px solid var(--line);margin-top:60px;padding:26px 0;font-size:12px;color:var(--muted-2)}
+footer.foot .addr{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="masthead printhide">
+  <div class="wrap masthead-row">
+    <div class="brandmark">
+      <div class="se-logo" aria-label="Screen Excellence">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 699.1 472.8"><style>.se0{fill:#C9A24B}.se1{fill:#FFFFFF}</style>
+        <path class="se0" d="M440.7,146.4c4.3-11,6.6-22.9,6.6-35.4c0-48.9-36-89.5-82.9-96.7c-0.4-8-6.9-14.3-15-14.3c-8,0-14.6,6.3-15,14.3c-46.9,7.2-82.9,47.8-82.9,96.7c0,12.5,2.4,24.5,6.7,35.5c-4.1,2.7-6.7,7.3-6.7,12.5c0,8.3,6.7,15,15,15c2.4,0,4.7-0.6,6.8-1.6c18,22.2,45.4,36.5,76.2,36.5c30.8,0,58.2-14.3,76.2-36.5c2.1,1.1,4.4,1.7,6.9,1.7c8.3,0,15-6.7,15-15C447.5,153.7,444.8,149.1,440.7,146.4z M349.5,204.9c-29.4,0-55.6-13.6-72.9-34.8c3-2.7,4.9-6.7,4.9-11.1c0-8.3-6.7-15-15-15c-1.6,0-3.2,0.3-4.6,0.7c-4-10.5-6.3-21.9-6.3-33.7c0-46.8,34.4-85.7,79.2-92.7c1.5,6.7,7.5,11.7,14.6,11.7c7.2,0,13.1-5,14.6-11.7c44.8,7,79.2,45.9,79.2,92.7c0,11.9-2.2,23.2-6.3,33.7c-1.4-0.5-3-0.7-4.5-0.7c-8.3,0-15,6.7-15,15c0,4.4,1.9,8.3,4.9,11C405.2,191.3,378.9,204.9,349.5,204.9z"/>
+        <path class="se1" d="M29.8,413.5c-16.1,0-29.3,13-29.7,29C0,442.7,0,442.9,0,443.2s0,0.5,0.1,0.7c0.4,16.1,13.5,29,29.7,29c1.2,0,2.2-1,2.2-2.2s-1-2.2-2.2-2.2c-13.2,0-24.1-10.2-25.2-23.1h52.7c1.2,0,2.2-1,2.2-2.2C59.4,426.8,46.1,413.5,29.8,413.5z M4.6,441c1.1-12.9,12-23.1,25.2-23.1c13.2,0,24.1,10.2,25.2,23.1H4.6z"/>
+        <path class="se1" d="M125,415.5c-0.9-0.7-2.3-0.6-3.1,0.4L103.2,440l-19.1-25.5c-0.7-1-2.1-1.2-3.1-0.4c-1,0.7-1.2,2.1-0.4,3.1l19.9,26.5l-19.8,25.7c-0.7,1-0.6,2.3,0.4,3.1c0.4,0.3,0.9,0.5,1.3,0.5c0.7,0,1.3-0.3,1.7-0.9l19.1-24.7l18.5,24.7c0.4,0.6,1.1,0.9,1.8,0.9c0.5,0,0.9-0.1,1.3-0.4c1-0.7,1.2-2.1,0.4-3.1L106,443.7l19.4-25.1C126.1,417.6,125.9,416.2,125,415.5z"/>
+        <path class="se1" d="M200.9,457.2c-1-0.7-2.4-0.5-3.1,0.5c-4.7,6.7-12.4,10.7-20.6,10.7c-13.9,0-25.2-11.3-25.2-25.2s11.3-25.2,25.2-25.2c6.7,0,13.1,2.6,17.8,7.4c0.9,0.9,2.3,0.9,3.1,0c0.9-0.9,0.9-2.3,0-3.1c-5.6-5.6-13-8.7-20.9-8.7c-16.3,0-29.6,13.3-29.6,29.6c0,16.3,13.3,29.6,29.6,29.6c9.6,0,18.7-4.7,24.2-12.6C202.1,459.2,201.9,457.9,200.9,457.2z"/>
+        <path class="se1" d="M259.7,413.5c-16.1,0-29.3,12.9-29.7,29c-0.1,0.2-0.1,0.4-0.1,0.7s0,0.5,0.1,0.7c0.4,16,13.5,29,29.7,29c1.2,0,2.2-1,2.2-2.2s-1-2.2-2.2-2.2c-13.2,0-24.1-10.2-25.2-23.1h52.7c1.2,0,2.2-1,2.2-2.2C289.4,426.8,276,413.5,259.7,413.5z M234.5,441c1.1-12.9,12-23.1,25.2-23.1c13.2,0,24.1,10.2,25.2,23.1H234.5z"/>
+        <path class="se1" d="M322.2,386.3c-1.2,0-2.2,1-2.2,2.2v82.2c0,1.2,1,2.2,2.2,2.2s2.2-1,2.2-2.2v-82.2C324.4,387.2,323.4,386.3,322.2,386.3z"/>
+        <path class="se1" d="M357.4,386.3c-1.2,0-2.2,1-2.2,2.2v82.2c0,1.2,1,2.2,2.2,2.2s2.2-1,2.2-2.2v-82.2C359.6,387.2,358.6,386.3,357.4,386.3z"/>
+        <path class="se1" d="M420.2,413.5c-16.1,0-29.3,13-29.7,29c-0.1,0.2-0.1,0.4-0.1,0.7s0,0.5,0.1,0.7c0.4,16.1,13.5,29,29.7,29c1.2,0,2.2-1,2.2-2.2s-1-2.2-2.2-2.2c-13.2,0-24.1-10.2-25.2-23.1h52.7c1.2,0,2.2-1,2.2-2.2C449.9,426.8,436.6,413.5,420.2,413.5z M395,441c1.1-12.9,12-23.1,25.2-23.1c13.2,0,24.1,10.2,25.2,23.1H395z"/>
+        <path class="se1" d="M524.1,413.7c-1.2,0-2.2,1-2.2,2.2v48.2l-37.1-49.5c-0.6-0.8-1.6-1.1-2.5-0.8c-0.9,0.3-1.5,1.1-1.5,2.1v54.8c0,1.2,1,2.2,2.2,2.2s2.2-1,2.2-2.2v-48.2l37.1,49.5c0.4,0.6,1.1,0.9,1.8,0.9c0.2,0,0.5,0,0.7-0.1c0.9-0.3,1.5-1.1,1.5-2.1v-54.8C526.3,414.6,525.3,413.7,524.1,413.7z"/>
+        <path class="se1" d="M610.5,457.2c-1-0.7-2.4-0.5-3.1,0.5c-4.7,6.7-12.4,10.7-20.6,10.7c-13.9,0-25.2-11.3-25.2-25.2s11.3-25.2,25.2-25.2c6.7,0,13.1,2.6,17.8,7.4c0.9,0.9,2.3,0.9,3.1,0c0.9-0.9,0.9-2.3,0-3.1c-5.6-5.6-13-8.7-20.9-8.7c-16.3,0-29.6,13.3-29.6,29.6c0,16.3,13.3,29.6,29.6,29.6c9.6,0,18.7-4.7,24.2-12.6C611.7,459.2,611.4,457.9,610.5,457.2z"/>
+        <path class="se1" d="M669.4,413.5c-16.1,0-29.3,13-29.7,29c-0.1,0.2-0.1,0.4-0.1,0.7s0,0.5,0.1,0.7c0.4,16.1,13.5,29,29.7,29c1.2,0,2.2-1,2.2-2.2s-1-2.2-2.2-2.2c-13.2,0-24.1-10.2-25.2-23.1h52.7c1.2,0,2.2-1,2.2-2.2C699.1,426.8,685.8,413.5,669.4,413.5z M644.2,441c1.1-12.9,12-23.1,25.2-23.1c13.2,0,24.1,10.2,25.2,23.1H644.2z"/>
+        <path class="se1" d="M292.8,297.4v-3.7c0,0,0,0,0,0c0-0.1,0-0.2,0-0.3c0-0.1,0-0.1,0-0.2c0-0.1,0-0.1-0.1-0.2c0-0.1-0.1-0.2-0.1-0.3c0,0,0,0,0,0l0,0c0,0,0,0,0-0.1c0-0.1-0.1-0.2-0.2-0.3c0,0-0.1-0.1-0.1-0.1c-0.1-0.1-0.1-0.1-0.2-0.2c0,0-0.1-0.1-0.1-0.1c-0.1-0.1-0.1-0.1-0.2-0.1c0,0-0.1-0.1-0.1-0.1c-0.1,0-0.2-0.1-0.2-0.1c0,0-0.1,0-0.1,0c-0.1,0-0.2,0-0.3-0.1c-0.1,0-0.1,0-0.2,0c-0.1,0-0.1,0-0.2,0c0,0-0.1,0-0.1,0c0,0-0.1,0-0.1,0c-0.1,0-0.2,0-0.3,0.1c0,0,0,0-0.1,0c-0.1,0-0.3,0.1-0.4,0.1c0,0,0,0,0,0c0,0,0,0,0,0c-0.1,0.1-0.2,0.1-0.4,0.2c0,0,0,0,0,0c-0.1,0.1-0.2,0.2-0.3,0.3c0,0,0,0,0,0c-0.1,0.1-0.1,0.2-0.2,0.3c0,0,0,0,0,0c-0.1,0.1-0.1,0.2-0.1,0.3c0,0,0,0,0,0c0,0.1-0.1,0.2-0.1,0.4c0,0,0,0.1,0,0.1c0,0.1,0,0.1,0,0.2v54.8c0,1.2,1,2.2,2.2,2.2c1.2,0,2.2-1,2.2-2.2v-45.4c9.7-9.6,25.4-9.6,35,0.1l1.8-1.3l1.3-1.8C320.6,289.7,304.5,288.8,292.8,297.4z"/>
+        <path class="se1" d="M174.9,321.1c0-1.2-1-2.2-2.2-2.2h-52.5c1.1-12.9,11.9-23,25.1-23c6.6,0,13.1,2.7,17.8,7.4c0.9,0.9,2.3,0.9,3.1,0c0.9-0.9,0.9-2.3,0-3.1c-5.5-5.5-13.1-8.7-20.9-8.7c-16.3,0-29.6,13.3-29.6,29.6c0,1.2,1,2.2,2.2,2.2h52.5c-1.1,12.9-11.9,23-25.1,23c-6.7,0-13.1-2.6-17.8-7.4c-0.9-0.9-2.3-0.9-3.1,0c-0.9,0.9-0.9,2.3,0,3.1c5.6,5.6,13,8.7,20.9,8.7C161.6,350.7,174.9,337.4,174.9,321.1z"/>
+        <path class="se1" d="M259.7,338.1c0.7-1,0.5-2.4-0.5-3.1c-1-0.7-2.4-0.5-3.1,0.5c-4.7,6.7-12.4,10.7-20.6,10.7c-13.9,0-25.2-11.3-25.2-25.2s11.3-25.2,25.2-25.2c6.7,0,13.1,2.6,17.8,7.4c0.8,0.9,2.2,0.9,3.1,0c0.9-0.9,0.9-2.2,0-3.1c-5.6-5.6-13-8.7-20.9-8.7c-16.3,0-29.6,13.3-29.6,29.6s13.3,29.6,29.6,29.6C245.1,350.7,254.1,346,259.7,338.1z"/>
+        <path class="se1" d="M387,346.3c-13.2,0-24-10.2-25.2-23.1h52.5c0,0,0,0,0.1,0c0,0,0,0,0.1,0c1.2,0,2.2-1,2.2-2.2c0-16.4-13.3-29.7-29.7-29.7c-16.1,0-29.3,13-29.7,29c-0.1,0.2-0.1,0.4-0.1,0.7s0,0.5,0.1,0.7c0.4,16.1,13.5,29,29.7,29c1.2,0,2.2-1,2.2-2.2S388.3,346.3,387,346.3z M387,295.7c13.2,0,24,10.2,25.2,23.1h-50.3C363,305.9,373.8,295.7,387,295.7z"/>
+        <path class="se1" d="M477.1,346.3c-13.2,0-24-10.2-25.2-23.1h52.5c0,0,0,0,0.1,0c0,0,0,0,0.1,0c1.2,0,2.2-1,2.2-2.2c0-16.4-13.3-29.7-29.7-29.7c-16.1,0-29.3,13-29.7,29c-0.1,0.2-0.1,0.4-0.1,0.7s0,0.5,0.1,0.7c0.4,16.1,13.5,29,29.7,29c1.2,0,2.2-1,2.2-2.2S478.3,346.3,477.1,346.3z M477.1,295.7c13.2,0,24,10.2,25.2,23.1h-50.3C453.1,305.9,463.9,295.7,477.1,295.7z"/>
+        <path class="se1" d="M581.2,350.7c0.2,0,0.5,0,0.7-0.1c0.9-0.3,1.5-1.1,1.5-2.1v-54.8c0-1.2-1-2.2-2.2-2.2s-2.2,1-2.2,2.2v48.2l-37.1-49.5c-0.6-0.8-1.6-1.1-2.5-0.8c-0.9,0.3-1.5,1.1-1.5,2.1v54.8c0,1.2,1,2.2,2.2,2.2s2.2-1,2.2-2.2v-48.2l37.1,49.5C579.8,350.4,580.5,350.7,581.2,350.7z"/>
+        </svg>
+      </div>
+      <span class="tool">Configurator</span>
+    </div>
+    <div class="distby">
+      <span class="distby-label">Distributed by</span>
+      <div class="cavd-logo" aria-label="CAVD">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708.66 283.46"><style>.cv0{fill:#4C93D6}</style>
+        <g><path class="cv0" d="M233.04,211.72l54.83-108.79l54.76,109.05h31.44L303.43,71.49h-31.15l-60.32,119.35h-38.17c-35.06,0-61.21-24.03-61.21-49.67c0-26.51,26.29-48.82,61.21-48.82h38.17V71.49h-38.17c-50.85,0-94.74,31.44-94.74,70.4c0,39.98,44.04,70.08,94.74,70.08L233.04,211.72L233.04,211.72z"/>
+        <path class="cv0" d="M475.62,71.74l-54.83,108.79L366.03,71.49h-31.44l70.64,140.48h31.15L496.7,92.62h38.17c35.06,0,61.21,24.03,61.21,49.67c0,26.51-26.29,48.82-61.21,48.82H496.7v20.86h38.17c50.85,0,94.74-31.44,94.74-70.4c0-39.98-44.04-70.08-94.74-70.08L475.62,71.74L475.62,71.74z"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero printhide">
+    <h1>Specify the right projection screen.</h1>
+    <p class="sub">Work through platform, surface and sizing to produce a clean specification for the job — dimensions, surface material and options, ready to sign off and send on. This tool does not generate pricing or a quotation.</p>
+    <span class="tag-notquote">Specification only — not a quotation</span>
+  </section>
+
+  <section class="guide printhide">
+    <button class="guide-toggle" id="guideToggle"><span class="t">Screen Excellence platform guide — how to choose</span><span class="chev">▾</span></button>
+    <div class="guide-body" id="guideBody">
+      <p class="note">The two main elements of a screen are the <b style="color:var(--ink-dim)">platform</b> (the frame and mechanism) and the <b style="color:var(--ink-dim)">projection surface</b> (the fabric). For dedicated rooms, a fixed-frame screen (with or without masks) gives the cleanest result — masks provide true black borders whatever the aspect ratio, where a plain fixed-frame shows the projector's grey stripes when content doesn't match the screen's ratio. For living rooms or multi-purpose spaces, an electric drop-down screen disappears when not in use.</p>
+
+      <h3>Platforms</h3>
+      <div class="scrollx"><table class="gtab" id="platformGuideTable"></table></div>
+
+      <h3>Projection surfaces</h3>
+      <div class="scrollx"><table class="gtab" id="surfaceGuideTable"></table></div>
+      <p class="note" style="margin-top:10px">Gain, maximum practical height and acoustic transparency are properties of the surface material — they're shown alongside each surface option as you configure a screen below.</p>
+    </div>
+  </section>
+
+  <section class="steps">
+
+    <!-- STEP 1 -->
+    <div class="step" id="step1" data-locked="0">
+      <div class="step-head"><span class="step-num">1</span><span class="step-title">Choose a platform type</span></div>
+      <div class="step-sub">This narrows down which platforms are shown next.</div>
+      <div class="step-body">
+        <div class="typegrid" id="typeGrid"></div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" id="step2" data-locked="1">
+      <div class="step-head"><span class="step-num">2</span><span class="step-title">Choose a platform</span></div>
+      <div class="step-sub" id="step2sub">Select a platform type above first.</div>
+      <div class="step-body">
+        <div class="platgrid" id="platGrid"></div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" id="step3" data-locked="1">
+      <div class="step-head"><span class="step-num">3</span><span class="step-title">Specify the screen</span></div>
+      <div class="step-sub">Enter the image size, aspect ratio, surface and options.</div>
+      <div class="step-body" id="formBody"></div>
+    </div>
+
+  </section>
+
+  <section id="resultsWrap"></section>
+
+</div>
+
+<textarea class="copyarea" id="copyArea"></textarea>
+<div class="toast printhide" id="toast"></div>
+
+<footer class="foot printhide">
+  <div class="wrap">
+    <p>For sizes or configurations outside this tool, or anything you'd like checked, contact Screen Excellence at <span class="addr">sales@screenexcellence.com</span>, or your CAVD account manager.</p>
+    <p style="margin-top:8px">This tool produces a specification for reference and sign-off. It is not a quotation and carries no pricing.</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+
+const SURFACE_INFO = {
+  'Enlightor NEO':     {gain:0.9,  use:'Dedicated rooms — most versatile surface', maxHeightCm:290, at:'Excellent', perf:'Woven acoustic weave'},
+  'Enlightor NEO-W':   {gain:0.75, use:'Very large screens', maxHeightCm:480, at:'Excellent', perf:'Woven acoustic weave'},
+  'Visionaire USTAT':  {gain:0.7,  use:'Ultra-short throw, high contrast — dedicated & living rooms', maxHeightCm:160, at:'Excellent', perf:'Woven acoustic weave'},
+  'Visionaire HC':     {gain:0.8,  use:'High-contrast ALR — dedicated & living rooms', maxHeightCm:210, at:'Very good', perf:'Woven acoustic weave'},
+  'Solid':             {gain:1.0,  use:'Corporate applications, sports, etc.', maxHeightCm:200, at:'No', perf:'Solid (non-perforated)'},
+  'Microperf 1.0':     {gain:1.0,  use:'For RST platform only', maxHeightCm:200, at:'Very good', perf:'Micro-perforated'},
+};
+
+// Full platform reference (from the Screen Excellence Guide tab) — only PILOT platforms are configurable in this tool.
+const PLATFORM_GUIDE = [
+  {name:'Discovery',   type:'Fixed-frame',            general:'Entry-level fixed-frame screen',                     limit:'140" base width', pilot:true},
+  {name:'FullScreen',  type:'Fixed-frame',            general:'No-borders fixed-frame',                             limit:'280" base width', pilot:true},
+  {name:'Slim',        type:'Fixed-frame',            general:'Thin bezel fixed-frame',                             limit:'200" base width', pilot:false},
+  {name:'Elegance',    type:'Fixed-frame',            general:'No-bezel 4mm edge fixed-frame',                      limit:'130" base width', pilot:false},
+  {name:'Reference',   type:'Fixed-frame',            general:'Luxury fixed-frame',                                 limit:'280" base width', pilot:true},
+  {name:'VistaCurve',  type:'Fixed-frame',            general:'Curved version of the Reference',                    limit:'200" base width', pilot:false},
+  {name:'RST',         type:'Electric drop-down',     general:'Entry-level electric drop-down',                     limit:'160" base width', pilot:true},
+  {name:'RST-IC',      type:'Electric drop-down',     general:'In-ceiling version of the RST',                      limit:'160" base width', pilot:false},
+  {name:'MediaTime',   type:'Electric drop-down',     general:'Ultimate electric drop-down',                        limit:'160" base width', pilot:false},
+  {name:'MFR',         type:'Electric drop-down',     general:'Multi-format electric drop-down',                    limit:'160" base width', pilot:false},
+  {name:'TAM 1',       type:'Fixed-frame with mask',  general:'Fixed-frame, one top motorised mask, HD',            limit:'180" base width', pilot:false},
+  {name:'TAM TB',      type:'Fixed-frame with mask',  general:'Fixed-frame, top & bottom masks, HD',                limit:'180" base width', pilot:false},
+  {name:'TAM 2L',      type:'Fixed-frame with mask',  general:'Fixed-frame, 2 lateral masks, WS',                   limit:'200" base width', pilot:true},
+  {name:'TAM FC',      type:'Fixed-frame with mask',  general:'Fixed-frame, lateral masks fully closing, WS',       limit:'200" base width', pilot:false},
+  {name:'Absolute',    type:'Fixed-frame with mask',  general:'Fixed-frame, curved fully-closing, WS',              limit:'200" base width', pilot:false},
+  {name:'TAM DECO',    type:'Fixed-frame with mask',  general:'Fixed-frame, 2 lateral + printed mask, WS',          limit:'180" base width', pilot:false},
+  {name:'TAM 4',       type:'Fixed-frame with mask',  general:'Fixed-frame, 4-way masking',                         limit:'200" base width', pilot:false},
+];
+
+const TYPES = [
+  {id:'fixed',   name:'Fixed-frame',           desc:'Permanent frame, no masks. Best for a single, fixed aspect ratio in a dedicated room.'},
+  {id:'motor',   name:'Electric drop-down',    desc:'Retracts when not in use — the best choice for living rooms and multi-purpose spaces.'},
+  {id:'masked',  name:'Fixed-frame with masks', general:'', desc:'Motorised masks give true black borders at any aspect ratio, in a fixed installation.'},
+];
+
+const IN = 25.4; // mm per inch
+const mm2in = mm => mm / IN;
+const in2mm = inch => inch * IN;
+const fmtMM = v => Math.round(v).toLocaleString() + ' mm';
+const fmtIN = v => (Math.round(v*10)/10).toLocaleString() + '"';
+const fmtBoth = mm => fmtMM(mm) + ' / ' + fmtIN(mm2in(mm));
+
+/* ---------- platform modules ---------- */
+
+const PLATFORMS = {
+
+  discovery: {
+    id:'discovery', name:'Discovery', type:'fixed',
+    tagline:'Entry-level fixed-frame screen',
+    sizeLimit:'140" base width (standard sizes)',
+    widthMode:'dropdown',
+    widthOptionsMm:[2286,2540,2794,3048,3302,3556],
+    nativeARs:[{v:1.78,l:'HD — 1.78:1'},{v:2.40,l:'WS — 2.35–2.40:1'}],
+    surfaces:['Enlightor NEO','Visionaire USTAT','Visionaire HC'],
+    accessory:{kind:'toggle', label:'Black Backing accessory'},
+    maxWidthMm: () => 3556,
+    frameW: () => 65,
+    depth: w => w < 4572 ? 36 : (w < 7624 ? 80 : 100),
+    extW: (w,fw) => w + 2*fw,
+    extH: (h,fw) => h + 2*fw,
+    shipping: (s) => {
+      const wIn = mm2in(s.w);
+      const boxes = wIn > 199 ? 2 : 1;
+      const length = wIn > 199 ? s.extH + 350 : s.extW/2 + 350;
+      return {boxes, length, height:250, width:200, weight: wIn < 140 ? wIn*0.235 : wIn*0.3};
+    },
+    brackets:'Two Z-brackets on the top of the screen, movable to suit.',
+  },
+
+  fullscreen: {
+    id:'fullscreen', name:'FullScreen', type:'fixed',
+    tagline:'No-borders fixed-frame',
+    sizeLimit:'HD up to 200" · WS up to 280"',
+    widthMode:'free',
+    nativeARs:[{v:1.78,l:'HD — 1.78:1'},{v:2.40,l:'WS — 2.35–2.40:1'}],
+    surfaces:['Enlightor NEO','Visionaire USTAT'],
+    accessory:{kind:'toggle', label:'Black Backing accessory'},
+    maxWidthMm: (ar) => ar < 2 ? in2mm(200) : in2mm(280),
+    frameW: () => 0,
+    depth: w => w > 3558 ? 40 : 30,
+    extW: (w,fw) => w + 2*fw,
+    extH: (h,fw) => h + 2*fw,
+    shipping: (s) => {
+      const wIn = mm2in(s.w);
+      const boxes = wIn > 199 ? 2 : 1;
+      const length = wIn > 199 ? s.extH + 350 : s.extW/2 + 350;
+      return {boxes, length, height:350, width:259, weight: wIn < 140 ? wIn*0.16 : wIn*0.25};
+    },
+    brackets:'Four brackets top and bottom (movable Z-brackets); bottom brackets standard above 140" base width. Minimum 30mm clearance needed above the screen.',
+    extraNote:'Available in custom widths, sized to the nearest 10" increment.',
+  },
+
+  reference: {
+    id:'reference', name:'Reference', type:'fixed',
+    tagline:'Luxury fixed-frame',
+    sizeLimit:'Up to 280" base width, surface dependent',
+    widthMode:'free',
+    nativeARs:[{v:1.78,l:'HD — 1.78:1'},{v:2.40,l:'WS — 2.35–2.40:1'}],
+    surfaces:['Enlightor NEO','Enlightor NEO-W','Visionaire HC','Visionaire USTAT'],
+    accessory:{kind:'toggle', label:'Black Backing / magnetic masks accessory'},
+    maxWidthMm: (ar, surface) => {
+      const hd = ar < 2;
+      const table = {
+        'Enlightor NEO':    hd ? 200 : 280,
+        'Enlightor NEO-W':  hd ? 315 : 425,
+        'Visionaire HC':    hd ? 140 : 190,
+        'Visionaire USTAT': hd ? 120 : 160,
+      };
+      return in2mm(table[surface] || 200);
+    },
+    frameW: () => 94,
+    depth: w => w < 4572 ? 60 : (w < 7624 ? 80 : 100),
+    extW: (w,fw) => w + 2*fw,
+    extH: (h,fw) => h + 2*fw,
+    shipping: (s) => {
+      const wIn = mm2in(s.w);
+      const boxes = wIn > 199 ? 2 : 1;
+      const length = wIn > 199 ? s.extH + 350 : s.extW/2 + 350;
+      return {boxes, length, height:250, width:350, weight: wIn*0.3};
+    },
+    brackets:'2–4 brackets top and bottom (movable Z-brackets and snap-in brackets); two additional brackets top and bottom above 160".',
+  },
+
+  rst: {
+    id:'rst', name:'RST', type:'motor',
+    tagline:'Entry-level electric drop-down',
+    sizeLimit:'Up to 160" base width (HD or WS)',
+    widthMode:'free',
+    nativeARs:[{v:1.78,l:'HD — 1.78:1'},{v:2.40,l:'WS — 2.35–2.40:1'}],
+    surfaces:['Solid','Microperf 1.0'],
+    caseColour:{options:['White','Black']},
+    blackDropDefault:200,
+    trigger12V:true,
+    voltage:'220 V',
+    maxWidthMm: () => in2mm(160),
+    // RST has its own dimension model (case + drop), handled specially in compute()
+    shipping: (s) => {
+      const wIn = mm2in(s.w);
+      const boxes = wIn > 199 ? 2 : 1;
+      return {boxes, length: s.extW + 100, height:200, depth:200, weight: wIn < 140 ? wIn*0.4 : wIn*0.45};
+    },
+    brackets:'One pair of wall/ceiling brackets, positioned near the case ends.',
+    note:'Projection surface drops from the front or the rear — please specify when ordering.',
+  },
+
+  tam2l: {
+    id:'tam2l', name:'TAM 2L', type:'masked',
+    tagline:'Fixed-frame with 2 lateral masks (WS)',
+    sizeLimit:'Up to 200" / 5080mm base width',
+    widthMode:'free',
+    nativeARs:[{v:2.40,l:'WS — 2.35–2.40:1 (native / fully open)'}],
+    maskARs:[2.40,2.35,1.85,1.78,1.33],
+    surfaces:['Enlightor NEO','Visionaire USTAT'],
+    accessory:{kind:'toggle', label:'Black Backing accessory'},
+    voltage:'230 V',
+    maxWidthMm: () => 5080,
+    frameW: w => w > 5079 ? 200 : 94,
+    depth: (w) => mm2in(w) > 200 ? 225 : 145,
+    extW: (w,fw) => w < 5079 ? (228 + w) : (2*fw + w),
+    extH: (h,fw) => h + 2*fw,
+    shipping: (s) => {
+      const wIn = mm2in(s.w);
+      return {crates:2, length: s.extH + 110, height: ((s.extW-(s.extH-188))/2)+110, width:350, weight: wIn*1.15};
+    },
+    brackets:'Two wall-fixing brackets on each side. Shipped in two parts (left/right), rejoined on installation.',
+    note:'Lateral masks reduce the width of the viewing area to the chosen aspect ratio, at a fixed image height. Screen can store up to 99 masking positions.',
+  },
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  type:null, platform:null,
+  unit:'mm', widthMm:null, nativeAR:null, surface:null,
+  maskAR:null, blackAccessory:false, caseColour:'White', blackDrop:200, trigger12V:false,
+  customer:'', jobref:'', signoff:'',
+  diagOpen:false,
+};
+
+/* ============================================================
+   GUIDE TABLES
+   ============================================================ */
+function buildGuideTables(){
+  const pt = document.getElementById('platformGuideTable');
+  let rows = '<tr><th>Platform</th><th>Type</th><th>General</th><th>Size limit</th></tr>';
+  PLATFORM_GUIDE.forEach(p=>{
+    rows += `<tr><td>${p.name}${p.pilot?'<span class="tag-pilot">In this tool</span>':'<span class="tag-soon">Ask us</span>'}</td><td>${p.type}</td><td>${p.general}</td><td>${p.limit}</td></tr>`;
+  });
+  pt.innerHTML = rows;
+
+  const st = document.getElementById('surfaceGuideTable');
+  let srows = '<tr><th>Surface</th><th>Gain</th><th>Recommended for</th><th>Max height</th><th>Acoustic transparency</th></tr>';
+  Object.keys(SURFACE_INFO).forEach(name=>{
+    const s = SURFACE_INFO[name];
+    srows += `<tr><td>${name}</td><td>${s.gain.toFixed(2)}</td><td>${s.use}</td><td>${s.maxHeightCm} cm</td><td>${s.at}</td></tr>`;
+  });
+  st.innerHTML = srows;
+}
+buildGuideTables();
+
+document.getElementById('guideToggle').addEventListener('click', ()=>{
+  document.getElementById('guideToggle').classList.toggle('open');
+  document.getElementById('guideBody').classList.toggle('open');
+});
+
+/* ============================================================
+   STEP 1 — TYPE
+   ============================================================ */
+const typeGrid = document.getElementById('typeGrid');
+TYPES.forEach(t=>{
+  const b = document.createElement('button');
+  b.className = 'typecard';
+  b.dataset.id = t.id;
+  b.innerHTML = `<div class="tt">${t.name}</div><div class="td">${t.desc}</div>`;
+  b.addEventListener('click', ()=> selectType(t.id));
+  typeGrid.appendChild(b);
+});
+
+function selectType(id){
+  state.type = id;
+  state.platform = null;
+  [...typeGrid.children].forEach(c=> c.classList.toggle('sel', c.dataset.id===id));
+  document.getElementById('step1').classList.add('done');
+  document.getElementById('step2').dataset.locked = '0';
+  renderPlatforms();
+  document.getElementById('step3').dataset.locked='1';
+  document.getElementById('formBody').innerHTML='';
+  document.getElementById('resultsWrap').innerHTML='';
+}
+
+/* ============================================================
+   STEP 2 — PLATFORM
+   ============================================================ */
+function renderPlatforms(){
+  const grid = document.getElementById('platGrid');
+  grid.innerHTML='';
+  const list = PLATFORM_GUIDE.filter(p=> guideTypeToId(p.type) === state.type);
+  document.getElementById('step2sub').textContent = `${list.length} platform${list.length===1?'':'s'} in this category.`;
+  list.forEach(p=>{
+    const key = Object.keys(PLATFORMS).find(k=> PLATFORMS[k].name === p.name);
+    const b = document.createElement('button');
+    b.className = 'platcard' + (key?'':' disabled');
+    b.dataset.key = key||'';
+    b.innerHTML = `<div class="pt">${p.name} ${key?'<span class="tag-pilot">Available</span>':'<span class="tag-soon">Ask us</span>'}</div>
+                   <div class="pd">${p.general}</div>
+                   <div class="pl">${p.limit}</div>`;
+    if(key){
+      b.addEventListener('click', ()=> selectPlatform(key));
+    }
+    grid.appendChild(b);
+  });
+}
+function guideTypeToId(t){
+  if(t==='Fixed-frame') return 'fixed';
+  if(t==='Electric drop-down') return 'motor';
+  if(t==='Fixed-frame with mask') return 'masked';
+  return '';
+}
+
+function selectPlatform(key){
+  state.platform = key;
+  [...document.getElementById('platGrid').children].forEach(c=> c.classList.toggle('sel', c.dataset.key===key));
+  document.getElementById('step2').classList.add('done');
+  document.getElementById('step3').dataset.locked='0';
+  document.getElementById('resultsWrap').innerHTML='';
+  renderForm();
+}
+
+/* ============================================================
+   STEP 3 — FORM
+   ============================================================ */
+function renderForm(){
+  const P = PLATFORMS[state.platform];
+  state.widthMm = null; state.nativeAR = P.nativeARs[0].v; state.surface = P.surfaces[0];
+  state.maskAR = P.maskARs ? P.maskARs[0] : null;
+  state.blackAccessory=false; state.caseColour='White'; state.blackDrop = P.blackDropDefault||200; state.trigger12V=false;
+
+  const body = document.getElementById('formBody');
+  body.innerHTML = `
+    <h3 style="font-size:15px;font-weight:500;margin-bottom:2px">${P.name} — ${P.tagline}</h3>
+    <p class="note" style="margin-bottom:20px">${P.sizeLimit}${P.note?' · '+P.note:''}</p>
+
+    <div class="field">
+      <label>Native aspect ratio</label>
+      <div class="pillrow" id="arPills"></div>
+    </div>
+
+    <div class="field">
+      <label>Image width</label>
+      <div id="widthField"></div>
+      <button class="togglebtn" id="diagToggle" type="button">Convert from diagonal instead</button>
+      <div class="diagbox" id="diagBox">
+        <div class="row3">
+          <div class="field" style="margin-bottom:0">
+            <label>Diagonal</label>
+            <input type="number" id="diagVal" value="120" min="1">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>Unit</label>
+            <select id="diagUnit"><option value="in">inches</option><option value="mm">mm</option></select>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>Aspect ratio</label>
+            <select id="diagAR"></select>
+          </div>
+        </div>
+        <div class="btnrow"><button class="btn ghost" id="diagApply" type="button">Use this width</button></div>
+        <p class="note" id="diagOut" style="margin-top:10px"></p>
+      </div>
+    </div>
+
+    ${P.maskARs ? `
+    <div class="field">
+      <label>Mask to aspect ratio</label>
+      <div class="pillrow" id="maskPills"></div>
+      <p class="help">Native opening stays at ${P.nativeARs[0].l}; lateral masks close the width down to the ratio you pick here, at the same image height.</p>
+    </div>` : ''}
+
+    <div class="field">
+      <label>Projection surface</label>
+      <div id="surfList"></div>
+    </div>
+
+    ${P.accessory ? `
+    <div class="field">
+      <label>${P.accessory.label}</label>
+      <button class="togglebtn" id="accToggle" type="button">Off</button>
+    </div>` : ''}
+
+    ${P.caseColour ? `
+    <div class="field">
+      <label>Case / frame colour</label>
+      <div class="pillrow" id="colourPills"></div>
+    </div>` : ''}
+
+    ${P.blackDropDefault ? `
+    <div class="field">
+      <label>Black drop extension (mm)</label>
+      <input type="number" id="blackDropInput" value="${P.blackDropDefault}" min="0">
+      <p class="help">Extra drop of black material above the image, so the top of the picture clears the case.</p>
+    </div>` : ''}
+
+    ${P.trigger12V ? `
+    <div class="field">
+      <label>12V trigger output</label>
+      <button class="togglebtn" id="trigToggle" type="button">Not required</button>
+      <p class="help">Whether the client wants a 12V trigger output from the screen control, for triggering other AV equipment. Confirm exact trigger behaviour with Screen Excellence at order.</p>
+    </div>` : ''}
+
+    ${P.voltage ? `<p class="note">Voltage: ${P.voltage}</p>` : ''}
+
+    <div class="btnrow" style="margin-top:10px">
+      <button class="btn primary" id="calcBtn" type="button">Calculate specification</button>
+    </div>
+  `;
+
+  // AR pills
+  const arPills = document.getElementById('arPills');
+  P.nativeARs.forEach(ar=>{
+    const b = document.createElement('button');
+    b.className='pill'+(ar.v===state.nativeAR?' sel':'');
+    b.textContent = ar.l;
+    b.addEventListener('click', ()=>{ state.nativeAR = ar.v; [...arPills.children].forEach(c=>c.classList.remove('sel')); b.classList.add('sel'); renderWidthField(); });
+    arPills.appendChild(b);
+  });
+
+  renderWidthField();
+
+  // mask pills
+  if(P.maskARs){
+    const mp = document.getElementById('maskPills');
+    P.maskARs.forEach(ar=>{
+      const b = document.createElement('button');
+      b.className='pill'+(ar===state.maskAR?' sel':'');
+      b.textContent = ar.toFixed(2)+':1'+(ar===P.nativeARs[0].v?' (open)':'');
+      b.addEventListener('click', ()=>{ state.maskAR=ar; [...mp.children].forEach(c=>c.classList.remove('sel')); b.classList.add('sel'); });
+      mp.appendChild(b);
+    });
+  }
+
+  // surfaces
+  const sl = document.getElementById('surfList');
+  P.surfaces.forEach(name=>{
+    const info = SURFACE_INFO[name];
+    const d = document.createElement('div');
+    d.className='surfcard'+(name===state.surface?' sel':'');
+    d.innerHTML = `<div class="sn">${name}</div>
+      <div class="si"><span><b>${info.gain.toFixed(2)}</b> gain</span><span><b>${info.perf}</b></span><span>AT: <b>${info.at}</b></span><span>Max height <b>${info.maxHeightCm}cm</b></span></div>`;
+    d.addEventListener('click', ()=>{ state.surface = name; [...sl.children].forEach(c=>c.classList.remove('sel')); d.classList.add('sel'); });
+    sl.appendChild(d);
+  });
+
+  // accessory
+  if(P.accessory){
+    const at = document.getElementById('accToggle');
+    at.addEventListener('click', ()=>{ state.blackAccessory = !state.blackAccessory; at.textContent = state.blackAccessory ? 'On' : 'Off'; at.classList.toggle('on', state.blackAccessory); });
+  }
+  // colour
+  if(P.caseColour){
+    const cp = document.getElementById('colourPills');
+    P.caseColour.options.forEach(c=>{
+      const b=document.createElement('button');
+      b.className='pill'+(c===state.caseColour?' sel':'');
+      b.textContent=c;
+      b.addEventListener('click', ()=>{ state.caseColour=c; [...cp.children].forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); });
+      cp.appendChild(b);
+    });
+  }
+  // black drop
+  if(P.blackDropDefault){
+    document.getElementById('blackDropInput').addEventListener('input', e=>{ state.blackDrop = parseFloat(e.target.value)||0; });
+  }
+  // trigger
+  if(P.trigger12V){
+    const tt = document.getElementById('trigToggle');
+    tt.addEventListener('click', ()=>{ state.trigger12V = !state.trigger12V; tt.textContent = state.trigger12V ? 'Required' : 'Not required'; tt.classList.toggle('on', state.trigger12V); });
+  }
+
+  // diagonal converter
+  const diagAR = document.getElementById('diagAR');
+  const arChoices = [{v:1.78,l:'1.78:1 (HD)'},{v:1.85,l:'1.85:1'},{v:2.35,l:'2.35:1'},{v:2.37,l:'2.37:1'},{v:2.39,l:'2.39:1'},{v:2.40,l:'2.40:1 (WS)'}];
+  arChoices.forEach(a=>{ const o=document.createElement('option'); o.value=a.v; o.textContent=a.l; if(a.v===P.nativeARs[0].v) o.selected=true; diagAR.appendChild(o); });
+
+  document.getElementById('diagToggle').addEventListener('click', ()=>{
+    state.diagOpen = !state.diagOpen;
+    document.getElementById('diagBox').classList.toggle('open', state.diagOpen);
+  });
+  function computeDiag(){
+    const val = parseFloat(document.getElementById('diagVal').value)||0;
+    const unit = document.getElementById('diagUnit').value;
+    const ar = parseFloat(diagAR.value);
+    const diagIn = unit==='mm' ? mm2in(val) : val;
+    const heightIn = diagIn / Math.sqrt(ar*ar+1);
+    const widthIn = ar*heightIn;
+    document.getElementById('diagOut').textContent = `Width ${fmtBoth(in2mm(widthIn))} · Height ${fmtBoth(in2mm(heightIn))}`;
+    return in2mm(widthIn);
+  }
+  document.getElementById('diagVal').addEventListener('input', computeDiag);
+  document.getElementById('diagUnit').addEventListener('change', computeDiag);
+  diagAR.addEventListener('change', computeDiag);
+  computeDiag();
+  document.getElementById('diagApply').addEventListener('click', ()=>{
+    const w = computeDiag();
+    state.widthMm = Math.round(w);
+    renderWidthField();
+  });
+
+  document.getElementById('calcBtn').addEventListener('click', runCalculate);
+}
+
+function renderWidthField(){
+  const P = PLATFORMS[state.platform];
+  const wf = document.getElementById('widthField');
+  if(!wf) return;
+  if(P.widthMode==='dropdown'){
+    let opts = P.widthOptionsMm.map(mm=>`<option value="${mm}" ${state.widthMm===mm?'selected':''}>${fmtIN(mm2in(mm))} — ${mm}mm</option>`).join('');
+    if(state.widthMm===null){ state.widthMm = P.widthOptionsMm[2]; opts = P.widthOptionsMm.map(mm=>`<option value="${mm}" ${state.widthMm===mm?'selected':''}>${fmtIN(mm2in(mm))} — ${mm}mm</option>`).join(''); }
+    wf.innerHTML = `<select id="widthSelect">${opts}</select><p class="help">Standard sizes only for this platform.</p>`;
+    document.getElementById('widthSelect').addEventListener('change', e=>{ state.widthMm = parseFloat(e.target.value); });
+  } else {
+    if(state.widthMm===null) state.widthMm = Math.round(in2mm(120));
+    wf.innerHTML = `
+      <div style="display:flex;gap:10px;align-items:center">
+        <input type="number" id="widthInput" value="${state.unit==='mm'?state.widthMm:Math.round(mm2in(state.widthMm)*10)/10}" min="1" style="flex:1">
+        <div class="unittoggle" id="unitToggle">
+          <button data-u="mm" class="${state.unit==='mm'?'sel':''}">mm</button>
+          <button data-u="in" class="${state.unit==='in'?'sel':''}">in</button>
+        </div>
+      </div>
+      <p class="help" id="maxWidthHelp"></p>`;
+    updateMaxWidthHelp();
+    document.getElementById('widthInput').addEventListener('input', e=>{
+      const v = parseFloat(e.target.value)||0;
+      state.widthMm = Math.round(state.unit==='mm' ? v : in2mm(v));
+      updateMaxWidthHelp();
+    });
+    document.getElementById('unitToggle').addEventListener('click', e=>{
+      const btn = e.target.closest('button'); if(!btn) return;
+      state.unit = btn.dataset.u;
+      renderWidthField();
+    });
+  }
+}
+function updateMaxWidthHelp(){
+  const P = PLATFORMS[state.platform];
+  const el = document.getElementById('maxWidthHelp');
+  if(!el || P.widthMode!=='free') return;
+  const max = P.maxWidthMm(state.nativeAR, state.surface);
+  const over = state.widthMm > max;
+  el.textContent = `Standard up to ${fmtBoth(max)} for this aspect ratio${state.platform==='reference'?' and surface':''}.` + (over ? ' Above this — Screen Excellence will confirm feasibility.' : '');
+  el.style.color = over ? 'var(--warn)' : '';
+}
+
+/* ============================================================
+   CALCULATE
+   ============================================================ */
+function runCalculate(){
+  const P = PLATFORMS[state.platform];
+  const w = state.widthMm;
+  let h, extW, extH, diagonal, depth, frameW, extra = {};
+
+  if(P.id==='rst'){
+    h = w / state.nativeAR;
+    const caseLen = w + 311;
+    const caseH = 149;
+    frameW = null;
+    extW = caseLen;
+    extH = h + caseH + state.blackDrop + 90;
+    diagonal = Math.sqrt(w*w + h*h);
+    depth = 151;
+    extra.caseLen = caseLen; extra.caseH = caseH;
+  } else if(P.id==='tam2l'){
+    h = w / state.nativeAR;
+    frameW = P.frameW(w);
+    extW = P.extW(w, frameW);
+    extH = P.extH(h, frameW);
+    diagonal = Math.sqrt(w*w + h*h);
+    depth = P.depth(w);
+    const closedW = h * state.maskAR;
+    extra.closedW = closedW;
+    extra.maskSize = w - closedW;
+    extra.maskPct = (closedW / w) * 100;
+  } else {
+    h = w / state.nativeAR;
+    frameW = P.frameW(w);
+    extW = P.extW(w, frameW);
+    extH = P.extH(h, frameW);
+    diagonal = Math.sqrt(w*w + h*h);
+    depth = P.depth(w);
+  }
+
+  const maxW = P.maxWidthMm(state.nativeAR, state.surface);
+  const oversize = w > maxW;
+
+  const result = {P, w, h, extW, extH, diagonal, depth, frameW, maxW, oversize, extra};
+  result.shipping = P.shipping({w, extW, extH});
+
+  renderResults(result);
+}
+
+/* ============================================================
+   RESULTS
+   ============================================================ */
+function renderResults(r){
+  const P = r.P;
+  const wrap = document.getElementById('resultsWrap');
+  const arLabel = P.id==='tam2l' ? `${state.nativeAR.toFixed(2)}:1 native, masked to ${state.maskAR.toFixed(2)}:1` : `${state.nativeAR.toFixed(2)}:1`;
+
+  let dimRows = `
+    <tr><td>Platform</td><td>${P.name}</td></tr>
+    <tr><td>Aspect ratio</td><td>${arLabel}</td></tr>
+    <tr><td>Image width</td><td>${fmtBoth(r.w)}</td></tr>
+    <tr><td>Image height</td><td>${fmtBoth(r.h)}</td></tr>
+    <tr><td>Diagonal</td><td>${fmtBoth(r.diagonal)}</td></tr>
+    ${P.id==='rst' ? `
+    <tr><td>Case length</td><td>${fmtBoth(r.extra.caseLen)}</td></tr>
+    <tr><td>Case height</td><td>${fmtBoth(r.extra.caseH)}</td></tr>
+    <tr><td>Black drop</td><td>${fmtBoth(state.blackDrop)}</td></tr>` : `
+    <tr><td>Frame width</td><td>${fmtBoth(r.frameW)}</td></tr>`}
+    <tr><td>External width</td><td>${fmtBoth(r.extW)}</td></tr>
+    <tr><td>External height</td><td>${fmtBoth(r.extH)}</td></tr>
+    <tr><td>Depth</td><td>${fmtBoth(r.depth)}</td></tr>
+    <tr><td>Surface</td><td>${state.surface}</td></tr>`;
+
+  if(P.id==='tam2l'){
+    dimRows += `<tr><td>Masked view width</td><td>${fmtBoth(r.extra.closedW)}</td></tr>
+      <tr><td>Mask size (each side, total)</td><td>${fmtBoth(r.extra.maskSize)}</td></tr>
+      <tr><td>Viewing area retained</td><td>${r.extra.maskPct.toFixed(0)}%</td></tr>`;
+  }
+  if(P.accessory){
+    dimRows += `<tr><td>${P.accessory.label}</td><td>${state.blackAccessory?'Yes':'No'}</td></tr>`;
+  }
+  if(P.caseColour){
+    dimRows += `<tr><td>Case / frame colour</td><td>${state.caseColour}</td></tr>`;
+  }
+  if(P.trigger12V){
+    dimRows += `<tr><td>12V trigger output</td><td>${state.trigger12V?'Required':'Not required'}</td></tr>`;
+  }
+  if(P.voltage){
+    dimRows += `<tr><td>Voltage</td><td>${P.voltage}</td></tr>`;
+  }
+
+  const ship = r.shipping;
+  let shipRows = `<tr><td>${ship.boxes?'Boxes':'Crates'}</td><td>${ship.boxes||ship.crates}</td></tr>
+    <tr><td>Length</td><td>${fmtMM(ship.length)}</td></tr>
+    <tr><td>Height</td><td>${fmtMM(ship.height)}</td></tr>
+    ${ship.width?`<tr><td>Width</td><td>${fmtMM(ship.width)}</td></tr>`:''}
+    ${ship.depth?`<tr><td>Depth</td><td>${fmtMM(ship.depth)}</td></tr>`:''}
+    <tr><td>Weight (est.)</td><td>${ship.weight.toFixed(1)} kg</td></tr>`;
+
+  wrap.innerHTML = `
+  <div class="results">
+    <h2>${P.name} specification</h2>
+    <p class="rsub">${fmtIN(mm2in(r.w))} image width, ${arLabel} aspect ratio, ${state.surface} surface</p>
+
+    ${r.oversize ? `<div class="oversize">This width is above ${P.name}'s standard maximum of ${fmtBoth(r.maxW)} for this aspect ratio${P.id==='reference'?' and surface':''}. Screen Excellence can confirm feasibility and lead time for larger sizes — contact <span class="addr">sales@screenexcellence.com</span>.</div>` : ''}
+
+    <div class="reslayout">
+      <div>
+        <table class="dimtab">${dimRows}</table>
+        <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px">Estimated shipping</h3>
+        <table class="dimtab">${shipRows}</table>
+        ${P.brackets ? `<p class="note" style="margin-top:12px">${P.brackets}</p>`:''}
+        ${P.note ? `<p class="note" style="margin-top:6px">${P.note}</p>`:''}
+        ${P.extraNote ? `<p class="note" style="margin-top:6px">${P.extraNote}</p>`:''}
+      </div>
+      <div class="drawwrap" id="drawWrap"></div>
+    </div>
+
+    <div class="signoffgrid printhide">
+      <div class="field" style="margin-bottom:0"><label>Customer</label><input type="text" id="custInput" placeholder="Customer name"></div>
+      <div class="field" style="margin-bottom:0"><label>Job reference</label><input type="text" id="jobInput" placeholder="Job / project reference"></div>
+    </div>
+    <div class="signoffgrid" style="border-top:none;margin-top:10px">
+      <div class="field" style="margin-bottom:0"><label>Date</label><input type="text" id="dateShow" value="${new Date().toLocaleDateString('en-GB')}" readonly></div>
+      <div class="field" style="margin-bottom:0"><label>Sign off</label><input type="text" id="signInput" placeholder="Name / signature"></div>
+    </div>
+
+    <div class="btnrow printhide" style="margin-top:18px">
+      <button class="btn primary" id="copyBtn" type="button">Copy the details</button>
+      <button class="btn ghost" id="printBtn" type="button">Print / save as PDF</button>
+    </div>
+    <p class="note printhide" style="margin-top:14px">This is a specification for reference and sign-off — not a quotation. For pricing and to place an order, contact your CAVD account manager.</p>
+  </div>`;
+
+  document.getElementById('drawWrap').innerHTML = buildDrawingSVG(r);
+
+  document.getElementById('custInput').addEventListener('input', e=> state.customer=e.target.value);
+  document.getElementById('jobInput').addEventListener('input', e=> state.jobref=e.target.value);
+  document.getElementById('signInput').addEventListener('input', e=> state.signoff=e.target.value);
+
+  document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+  document.getElementById('copyBtn').addEventListener('click', ()=> copySummary(r, arLabel, dimRows, shipRows));
+
+  wrap.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ---------- dimension drawing ---------- */
+function buildDrawingSVG(r){
+  const W=440, H=340, pad=60;
+  const availW = W - pad*2, availH = H - pad*2 - 30;
+  const scale = Math.min(availW/r.extW, availH/r.extH);
+  const drawW = r.w*scale, drawH = r.h*scale;
+  const drawExtW = r.extW*scale, drawExtH = r.extH*scale;
+  const frameT = Math.max((drawExtW-drawW)/2, 2);
+  const ox = (W-drawExtW)/2, oy = 40;
+
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+    <rect x="${ox}" y="${oy}" width="${drawExtW}" height="${drawExtH}" fill="none" stroke="#8B8983" stroke-width="1.5"/>
+    <rect x="${ox+frameT}" y="${oy+(drawExtH-drawH)/2}" width="${drawW}" height="${drawH}" fill="#2A2416" stroke="#C9A24B" stroke-width="1.5"/>
+    <line x1="${ox}" y1="${oy+drawExtH+18}" x2="${ox+drawExtW}" y2="${oy+drawExtH+18}" stroke="#6B6963" stroke-width="1"/>
+    <line x1="${ox}" y1="${oy+drawExtH+13}" x2="${ox}" y2="${oy+drawExtH+23}" stroke="#6B6963" stroke-width="1"/>
+    <line x1="${ox+drawExtW}" y1="${oy+drawExtH+13}" x2="${ox+drawExtW}" y2="${oy+drawExtH+23}" stroke="#6B6963" stroke-width="1"/>
+    <text x="${ox+drawExtW/2}" y="${oy+drawExtH+36}" text-anchor="middle" font-size="11" fill="#C9C6C0" font-family="Inter,sans-serif">${fmtIN(mm2in(r.extW))} ext. width</text>
+    <line x1="${ox-16}" y1="${oy}" x2="${ox-16}" y2="${oy+drawExtH}" stroke="#6B6963" stroke-width="1"/>
+    <line x1="${ox-21}" y1="${oy}" x2="${ox-11}" y2="${oy}" stroke="#6B6963" stroke-width="1"/>
+    <line x1="${ox-21}" y1="${oy+drawExtH}" x2="${ox-11}" y2="${oy+drawExtH}" stroke="#6B6963" stroke-width="1"/>
+    <text x="${ox-26}" y="${oy+drawExtH/2}" text-anchor="middle" font-size="11" fill="#C9C6C0" font-family="Inter,sans-serif" transform="rotate(-90 ${ox-26} ${oy+drawExtH/2})">${fmtIN(mm2in(r.extH))} ext. height</text>
+    <text x="${ox+drawExtW/2}" y="${oy-14}" text-anchor="middle" font-size="12" fill="#F2F1EE" font-family="Inter,sans-serif" font-weight="500">${fmtIN(mm2in(r.w))} × ${fmtIN(mm2in(r.h))} image</text>
+    <text x="${ox+drawExtW/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="#6B6963" font-family="Inter,sans-serif">Depth ${fmtMM(r.depth)} · not to scale</text>
+  </svg>`;
+}
+
+/* ---------- copy to clipboard ---------- */
+function copySummary(r, arLabel, dimRowsHtml, shipRowsHtml){
+  const strip = html => html
+    .replace(/<tr><td>/g,'\n').replace(/<\/td><td>/g,': ').replace(/<\/td><\/tr>/g,'')
+    .replace(/<[^>]+>/g,'')
+    .split('\n').map(l=>l.trim()).filter(Boolean).join('\n');
+  const lines = [
+    `SCREEN EXCELLENCE — SPECIFICATION (not a quotation)`,
+    `Distributed by CAVD`,
+    ``,
+    `${r.P.name} — ${r.P.tagline}`,
+    strip(dimRowsHtml),
+    ``,
+    `ESTIMATED SHIPPING`,
+    strip(shipRowsHtml),
+    ``,
+    r.P.brackets ? r.P.brackets : '',
+    r.P.note ? r.P.note : '',
+    r.oversize ? `NOTE: above standard maximum for this configuration — confirm with sales@screenexcellence.com` : '',
+    ``,
+    `Customer: ${state.customer||'—'}`,
+    `Job reference: ${state.jobref||'—'}`,
+    `Date: ${new Date().toLocaleDateString('en-GB')}`,
+    `Sign off: ${state.signoff||'—'}`,
+    ``,
+    `Contact: sales@screenexcellence.com`,
+  ].filter(Boolean).join('\n');
+
+  const ta = document.getElementById('copyArea');
+  ta.value = lines;
+  ta.style.display='block';
+  ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  if(navigator.clipboard){ navigator.clipboard.writeText(lines).catch(()=>{}); }
+  ta.style.display='none';
+  showToast('Specification copied to clipboard');
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
